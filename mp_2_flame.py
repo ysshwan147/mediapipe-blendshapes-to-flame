@@ -11,10 +11,10 @@ class MP_2_FLAME():
     """
     Convert Mediapipe 52 blendshape scores to FLAME's coefficients 
     """
-    def __init__(self, mappings_path):
-        self.bs2exp = np.load(os.path.join(mappings_path, 'bs2exp.npy'))
-        self.bs2jaw = np.load(os.path.join(mappings_path, 'bs2jaw.npy'))
-        self.bs2eye = np.load(os.path.join(mappings_path, 'bs2eye.npy'))
+    def __init__(self, mappings_path, index=0):
+        self.bs2exp = np.load(os.path.join(mappings_path, f'bs2exp{index}.npy'))
+        self.bs2jaw = np.load(os.path.join(mappings_path, f'bs2jaw{index}.npy'))
+        self.bs2eye = np.load(os.path.join(mappings_path, f'bs2eye{index}.npy'))
 
     def convert(self, blendshape_scores : np.array):
         # blendshape_scores: [N, 52]
